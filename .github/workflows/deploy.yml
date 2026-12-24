@@ -30,7 +30,7 @@ jobs:
         env:
           # Set to "/" for custom domain (davidgrimason.cv) or "/<repo>/" for project Pages
           VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH || '/' }}
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
