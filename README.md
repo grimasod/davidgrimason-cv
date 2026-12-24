@@ -22,7 +22,9 @@ pnpm test        # Vitest unit & privacy guardrail tests
 pnpm build       # Production static build -> dist/
 ```
 
-## Deploying to `davidgrimason.cv`
-1. Push this repo to a clean GitHub repository (e.g. `grimasod/davidgrimason-cv`).
-2. In **Settings → Pages**, set Source to **GitHub Actions** and configure custom domain `davidgrimason.cv` (pointing DNS away from the old DigitalOcean `grimasod/resume` app).
-3. If deploying under a GitHub Pages project subpath (`grimasod.github.io/davidgrimason-cv`) before switching DNS, add repository variable `VITE_BASE_PATH=/davidgrimason-cv/`.
+## Deploying to `davidgrimason.cv` (DigitalOcean App Platform)
+Hosted as a **Static Site** component on DigitalOcean App Platform connected to `grimasod/davidgrimason-cv` (`main` branch, auto-deploy on push):
+- **Build Command:** `pnpm build`
+- **Output Directory:** `dist`
+- **Index / Catchall Document:** `index.html`
+- **CI:** GitHub Actions (`.github/workflows/ci.yml`) runs `typecheck`, `lint`, `test`, and `build` on every push and PR.
