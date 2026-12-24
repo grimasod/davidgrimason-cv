@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+dist-ssr/
+
+# Local environment & private contact overrides (NEVER commit)
+.env
+.env.local
+.env.*.local
+
+# Generated PDFs & local exports
+*.pdf
+
+# Logs & caches
+*.log
+.vite/
+coverage/
+
+# OS & editor files
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/

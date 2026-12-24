@@ -1,0 +1,177 @@
+@page {
+  size: A4 portrait;
+  margin: 10.5mm 12.5mm;
+}
+
+@media print {
+  /* Force light, high-contrast ATS-friendly styling regardless of dark mode */
+  :root,
+  html.dark {
+    --bg-canvas: #ffffff;
+    --bg-surface: #ffffff;
+    --bg-surface-muted: #ffffff;
+    --text-ink: #111827;
+    --text-ink-muted: #374151;
+    --border-subtle: #d1d5db;
+    --accent-primary: #14532d;
+    --accent-soft: #f3f4f6;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    box-shadow: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 9pt !important;
+    line-height: 1.32 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-inline {
+    display: inline-flex !important;
+  }
+
+  .cv-sheet {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .cv-header {
+    padding-bottom: 6pt !important;
+    margin-bottom: 7pt !important;
+    border-bottom: 1pt solid #14532d !important;
+  }
+
+  .cv-name {
+    font-size: 17pt !important;
+    line-height: 1.15 !important;
+  }
+
+  .cv-headline {
+    font-size: 10pt !important;
+    margin-top: 1.5pt !important;
+  }
+
+  .cv-meta {
+    font-size: 8.2pt !important;
+    margin-top: 3pt !important;
+    gap: 3pt 10pt !important;
+  }
+
+  .cv-section {
+    margin-top: 7.5pt !important;
+  }
+
+  .cv-section-title {
+    font-size: 8.6pt !important;
+    letter-spacing: 0.08em !important;
+    padding-bottom: 2pt !important;
+    margin-bottom: 4.5pt !important;
+    border-bottom: 0.6pt solid #d1d5db !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .cv-summary {
+    font-size: 8.8pt !important;
+    line-height: 1.35 !important;
+  }
+
+  .cv-skills-list {
+    gap: 2pt !important;
+  }
+
+  .cv-skill-row {
+    font-size: 8.4pt !important;
+    line-height: 1.3 !important;
+  }
+
+  .cv-skill-label {
+    width: 118pt !important;
+  }
+
+  .cv-role {
+    margin-bottom: 6.5pt !important;
+    padding-bottom: 0 !important;
+    border: none !important;
+  }
+
+  .cv-role:not([data-role-id='mercari']) {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cv-role-header {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .cv-role-title {
+    font-size: 9.4pt !important;
+  }
+
+  .cv-role-bullets {
+    margin-top: 2.5pt !important;
+    gap: 2pt !important;
+  }
+
+  .cv-role-bullets li {
+    font-size: 8.5pt !important;
+    line-height: 1.3 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cv-role-stack {
+    margin-top: 2.5pt !important;
+    font-size: 7.8pt !important;
+    color: #4b5563 !important;
+  }
+
+  .cv-earlier-item {
+    margin-bottom: 3.5pt !important;
+    font-size: 8.3pt !important;
+    line-height: 1.28 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cv-oss-item,
+  .cv-edu-item {
+    margin-bottom: 3.5pt !important;
+    font-size: 8.4pt !important;
+    line-height: 1.3 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cv-oss-item p {
+    font-size: 8.4pt !important;
+    line-height: 1.3 !important;
+  }
+
+  a {
+    color: #14532d !important;
+    text-decoration: none !important;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+}
