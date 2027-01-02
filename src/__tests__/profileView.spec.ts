@@ -10,7 +10,6 @@ describe('filterProfileForView', () => {
     const mercari = cv.experience.find((r) => r.id === 'mercari');
 
     expect(cv.showEarlierEntries).toBe(true);
-    expect(cv.showInterests).toBe(true);
     expect(cv.education).toHaveLength(2);
     expect(mercari?.highlights.some((h) => h.id === 'mercari-earlier')).toBe(true);
     expect(mercari?.hiddenInModeHighlights).toHaveLength(0);
@@ -21,7 +20,6 @@ describe('filterProfileForView', () => {
     const mercari = resume.experience.find((r) => r.id === 'mercari');
 
     expect(resume.showEarlierEntries).toBe(false);
-    expect(resume.showInterests).toBe(false);
     expect(resume.education).toHaveLength(1);
     expect(mercari?.highlights.some((h) => h.id === 'mercari-earlier')).toBe(false);
     expect(mercari?.hiddenInModeHighlights.some((h) => h.id === 'mercari-earlier')).toBe(true);
@@ -66,8 +64,10 @@ describe('App UI integration', () => {
     const wrapper = mount(App);
 
     expect(wrapper.text()).toContain('David Grimason');
-    expect(wrapper.text()).toContain('Irish Citizen · Full Ireland & EU Work Authorization');
+    expect(wrapper.text()).toContain('Irish / EU Citizen');
     expect(wrapper.text()).toContain('Earlier Career (1994 – 2017)');
+    expect(wrapper.text()).not.toContain('Print / Save PDF');
+    expect(wrapper.text()).not.toContain('PDF email');
 
     const resumeBtn = wrapper.findAll('button').find((b) => b.text().includes('Resume'));
     expect(resumeBtn).toBeDefined();

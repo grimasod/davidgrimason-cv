@@ -8,47 +8,44 @@ defineProps<{
   workAuthorization: string;
   relocationNote: string;
   links: readonly OwnedLink[];
-  printEmail: string;
 }>();
 </script>
 
 <template>
-  <header class="cv-header border-b border-border pb-5">
+  <header class="border-b border-border pb-6">
     <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
       <div>
-        <h1 class="cv-name text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+        <h1 class="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
           {{ name }}
         </h1>
-        <p class="cv-headline mt-1 text-base font-medium text-accent sm:text-lg">
+        <p class="mt-1 text-base font-medium text-syntax-blue sm:text-lg">
           {{ headline }}
         </p>
       </div>
-      <p class="text-xs font-medium text-ink-muted sm:text-right sm:text-sm">
+      <p class="font-mono text-xs font-medium text-syntax-amber sm:text-right">
         {{ locationLabel }}
       </p>
     </div>
 
-    <div class="cv-meta mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-muted sm:text-sm">
-      <span class="font-semibold text-ink">{{ workAuthorization }}</span>
-      <span aria-hidden="true" class="hidden text-border sm:inline">·</span>
+    <div class="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-ink-muted sm:text-sm">
+      <span
+        class="inline-flex items-center rounded-md border border-syntax-green/30 bg-tint-green px-2.5 py-0.5 text-xs font-semibold text-syntax-green"
+      >
+        {{ workAuthorization }}
+      </span>
       <span>{{ relocationNote }}</span>
     </div>
 
     <ul
       aria-label="Verified profile links"
-      class="cv-meta mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm"
+      class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-xs sm:text-[13px]"
     >
-      <li v-if="printEmail" class="print-only-inline items-center">
-        <a :href="`mailto:${printEmail}`" class="font-medium text-accent hover:underline">
-          {{ printEmail }}
-        </a>
-      </li>
       <li v-for="link in links" :key="link.id">
         <a
           :href="link.url"
           target="_blank"
           rel="noopener noreferrer"
-          class="font-medium text-accent underline-offset-2 hover:underline"
+          class="font-medium text-syntax-cyan underline-offset-2 transition-colors hover:text-syntax-blue hover:underline"
         >
           {{ link.displayText }}
         </a>
