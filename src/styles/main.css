@@ -4,7 +4,7 @@
 
 @theme {
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
 
   --color-canvas: var(--bg-canvas);
   --color-surface: var(--bg-surface);
@@ -13,37 +13,84 @@
   --color-ink-muted: var(--text-ink-muted);
   --color-border: var(--border-subtle);
   --color-border-control: var(--border-control);
+
   --color-accent: var(--accent-primary);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-soft: var(--accent-soft);
+
+  --color-syntax-blue: var(--syntax-blue);
+  --color-syntax-purple: var(--syntax-purple);
+  --color-syntax-cyan: var(--syntax-cyan);
+  --color-syntax-green: var(--syntax-green);
+  --color-syntax-amber: var(--syntax-amber);
+  --color-syntax-coral: var(--syntax-coral);
+
+  --color-tint-blue: var(--tint-blue);
+  --color-tint-purple: var(--tint-purple);
+  --color-tint-cyan: var(--tint-cyan);
+  --color-tint-green: var(--tint-green);
+  --color-tint-amber: var(--tint-amber);
+  --color-tint-coral: var(--tint-coral);
 }
 
+/* Material Theme Lighter (IDE-inspired, WCAG AA+ contrast) */
 :root {
   color-scheme: light;
-  --bg-canvas: #f4f6f4;
+  --bg-canvas: #f1f4f9;
   --bg-surface: #ffffff;
-  --bg-surface-muted: #f8faf8;
-  --text-ink: #111827;
-  --text-ink-muted: #4b5563;
-  --border-subtle: #e2e8e4;
-  --border-control: #c2cec7;
-  --accent-primary: #14532d;
+  --bg-surface-muted: #f5f7fc;
+  --text-ink: #263238;
+  --text-ink-muted: #546e7a;
+  --border-subtle: #dfe5ee;
+  --border-control: #c3cedd;
+
+  --syntax-blue: #2454d8;
+  --syntax-purple: #7c3aed;
+  --syntax-cyan: #007c91;
+  --syntax-green: #2e7d32;
+  --syntax-amber: #b45309;
+  --syntax-coral: #c62828;
+
+  --tint-blue: rgba(36, 84, 216, 0.08);
+  --tint-purple: rgba(124, 58, 237, 0.08);
+  --tint-cyan: rgba(0, 124, 145, 0.08);
+  --tint-green: rgba(46, 125, 50, 0.09);
+  --tint-amber: rgba(180, 83, 9, 0.09);
+  --tint-coral: rgba(198, 40, 40, 0.08);
+
+  --accent-primary: var(--syntax-blue);
   --accent-foreground: #ffffff;
-  --accent-soft: #ecfdf3;
+  --accent-soft: var(--tint-blue);
 }
 
+/* Material Theme Ocean / Palenight Dark */
 html.dark {
   color-scheme: dark;
-  --bg-canvas: #0b100e;
-  --bg-surface: #121917;
-  --bg-surface-muted: #18221f;
-  --text-ink: #f3f6f4;
-  --text-ink-muted: #a3b2aa;
-  --border-subtle: #24332d;
-  --border-control: #354a41;
-  --accent-primary: #6ee7b7;
-  --accent-foreground: #052e16;
-  --accent-soft: #102a20;
+  --bg-canvas: #0f111a;
+  --bg-surface: #181b28;
+  --bg-surface-muted: #202436;
+  --text-ink: #eeffff;
+  --text-ink-muted: #959dcb;
+  --border-subtle: #292d3e;
+  --border-control: #3b415c;
+
+  --syntax-blue: #82aaff;
+  --syntax-purple: #c792ea;
+  --syntax-cyan: #89ddff;
+  --syntax-green: #c3e88d;
+  --syntax-amber: #ffcb6b;
+  --syntax-coral: #f07178;
+
+  --tint-blue: rgba(130, 170, 255, 0.12);
+  --tint-purple: rgba(199, 146, 234, 0.12);
+  --tint-cyan: rgba(137, 221, 255, 0.11);
+  --tint-green: rgba(195, 232, 141, 0.12);
+  --tint-amber: rgba(255, 203, 107, 0.12);
+  --tint-coral: rgba(240, 113, 120, 0.12);
+
+  --accent-primary: var(--syntax-blue);
+  --accent-foreground: #0f111a;
+  --accent-soft: var(--tint-blue);
 }
 
 @layer base {
@@ -56,13 +103,21 @@ html.dark {
   button:focus-visible,
   summary:focus-visible,
   input:focus-visible {
-    outline: 2px solid var(--accent-primary);
+    outline: 2px solid var(--syntax-cyan);
     outline-offset: 2px;
   }
 }
 
-.print-only-inline {
-  display: none;
+.ide-spectrum-bar {
+  background: linear-gradient(
+    90deg,
+    var(--syntax-cyan) 0%,
+    var(--syntax-blue) 22%,
+    var(--syntax-purple) 45%,
+    var(--syntax-coral) 66%,
+    var(--syntax-amber) 84%,
+    var(--syntax-green) 100%
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {

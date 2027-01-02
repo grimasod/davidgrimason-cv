@@ -1,13 +1,11 @@
 import type { ProfileData } from '../types/profile';
 
 /**
- * Single source of truth for both Resume and Irish/EU 2-page CV views,
- * plus web-only expandable details and Phase 2 JD-matching export.
+ * Single source of truth for both Resume and Curriculum Vitae views,
+ * plus expandable details and Phase 2 JD-matching export.
  *
  * PRIVACY INVARIANT:
  * Never commit personal email, phone number, street address, or DOB to this file.
- * Local PDF export injects an optional email via VITE_CONTACT_EMAIL (.env.local)
- * or the non-persisted print toolbar input.
  */
 export const profile: ProfileData = {
   identity: {
@@ -17,10 +15,10 @@ export const profile: ProfileData = {
       cv: 'Senior Frontend & Full-Stack Engineer · Technical Lead',
     },
     locationLabel: 'Kyoto, Japan → Relocating to Ireland',
-    workAuthorization: 'Irish Citizen · Full Ireland & EU Work Authorization',
+    workAuthorization: 'Irish / EU Citizen',
     relocationNote: {
       resume: 'Relocating to Ireland · Open to Ireland & EU remote/hybrid roles',
-      cv: 'Based in Kyoto, Japan; relocating back to Ireland (prior experience in Japan, New Zealand, UK & Ireland)',
+      cv: 'Relocating back to Ireland from Japan (prior experience in Ireland, UK, and New Zealand)',
     },
     links: [
       {
@@ -43,13 +41,6 @@ export const profile: ProfileData = {
         url: 'https://github.com/grimasod',
         displayText: 'github.com/grimasod',
         visibility: 'core',
-      },
-      {
-        id: 'npm',
-        label: 'npm',
-        url: 'https://www.npmjs.com/package/json-to-vue',
-        displayText: 'npmjs.com/package/json-to-vue',
-        visibility: 'cv-only',
       },
     ],
   },
@@ -498,11 +489,6 @@ export const profile: ProfileData = {
     { name: 'English', level: 'Native' },
     { name: 'Japanese', level: 'Conversational (1 yr full-time study, 10+ yrs in Japan)' },
   ],
-
-  interests: {
-    visibility: 'cv-only',
-    items: ['Family time', 'Cooking & baking bread', 'Cycling & outdoors', 'Live music', 'Rugby', 'Science & technology'],
-  },
 
   matcherMeta: {
     targetRoles: [

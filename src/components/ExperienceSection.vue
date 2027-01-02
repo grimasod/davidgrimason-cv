@@ -24,46 +24,49 @@ watch(
 </script>
 
 <template>
-  <section aria-labelledby="experience-heading" class="cv-section mt-6">
+  <section aria-labelledby="experience-heading" class="mt-7">
     <h2
       id="experience-heading"
-      class="cv-section-title mb-3 border-b border-border pb-1 text-xs font-bold tracking-widest text-accent uppercase"
+      class="mb-4 flex items-center gap-2 border-b border-border pb-1.5 font-mono text-xs font-bold tracking-widest text-syntax-blue uppercase"
     >
+      <span aria-hidden="true" class="opacity-70">//</span>
       Experience
     </h2>
 
-    <ExperienceItem
-      v-for="role in roles"
-      :key="role.id"
-      :role="role"
-      :force-expanded="forceExpanded"
-    />
+    <div class="space-y-6">
+      <ExperienceItem
+        v-for="role in roles"
+        :key="role.id"
+        :role="role"
+        :force-expanded="forceExpanded"
+      />
+    </div>
 
-    <div v-if="showEarlierEntries" class="mt-4">
-      <h3 class="mb-2 text-xs font-bold tracking-wider text-ink uppercase">
+    <div v-if="showEarlierEntries" class="mt-6 border-t border-border/70 pt-5">
+      <h3 class="mb-3 font-mono text-xs font-bold tracking-wider text-syntax-purple uppercase">
         {{ earlierHeading }}
       </h3>
-      <ul class="space-y-2">
+      <ul class="space-y-3">
         <li
           v-for="entry in earlierEntries"
           :key="entry.id"
-          class="cv-earlier-item text-sm leading-snug"
+          class="border-l-2 border-border pl-3.5 text-sm leading-snug"
         >
-          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between">
+          <div class="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between">
             <p class="font-semibold text-ink">
               {{ entry.role }}
-              <span class="font-normal text-ink-muted"> — {{ entry.organization }}</span>
+              <span class="font-normal text-syntax-blue"> — {{ entry.organization }}</span>
             </p>
-            <span class="shrink-0 text-xs text-ink-muted">
+            <span class="shrink-0 font-mono text-xs text-syntax-amber">
               {{ entry.period }} · {{ entry.location }}
             </span>
           </div>
-          <p class="mt-0.5 text-xs text-ink-muted sm:text-sm">
+          <p class="mt-1 text-xs text-ink-muted sm:text-sm">
             {{ entry.oneLiner }}
           </p>
           <ul
             v-if="earlierExpanded && entry.expandableDetails && entry.expandableDetails.length > 0"
-            class="no-print mt-1 list-disc space-y-0.5 pl-4 text-xs text-ink-muted"
+            class="mt-1.5 list-disc space-y-1 pl-4 text-xs text-ink-muted marker:text-syntax-purple"
           >
             <li v-for="detail in entry.expandableDetails" :key="detail">
               {{ detail }}
@@ -75,7 +78,7 @@ watch(
       <button
         type="button"
         :aria-expanded="earlierExpanded"
-        class="no-print mt-2 cursor-pointer inline-flex items-center gap-1 rounded text-xs font-semibold text-accent hover:underline"
+        class="mt-3 inline-flex cursor-pointer items-center gap-1 rounded font-mono text-xs font-semibold text-syntax-cyan transition-colors hover:text-syntax-blue hover:underline"
         @click="earlierExpanded = !earlierExpanded"
       >
         <span aria-hidden="true">{{ earlierExpanded ? '▾' : '▸' }}</span>
@@ -83,9 +86,9 @@ watch(
       </button>
     </div>
 
-    <div v-else class="mt-4 border-t border-border/60 pt-3">
+    <div v-else class="mt-5 border-t border-border/70 pt-3.5">
       <p class="text-xs leading-relaxed text-ink-muted">
-        <span class="font-semibold text-ink">Earlier Career (1994 – 2017):</span>
+        <span class="font-mono font-semibold text-syntax-purple">Earlier Career (1994 – 2017):</span>
         {{ earlierResumeSummary }}
       </p>
     </div>

@@ -36,7 +36,6 @@ export interface FilteredProfileView {
   openSource: readonly OpenSourceEntry[];
   education: readonly EducationEntry[];
   showEarlierEntries: boolean;
-  showInterests: boolean;
 }
 
 export function filterProfileForView(data: ProfileData, mode: ViewMode): FilteredProfileView {
@@ -83,7 +82,6 @@ export function filterProfileForView(data: ProfileData, mode: ViewMode): Filtere
     openSource,
     education,
     showEarlierEntries: mode === 'cv',
-    showInterests: isVisibleInView(data.interests.visibility, mode),
   };
 }
 

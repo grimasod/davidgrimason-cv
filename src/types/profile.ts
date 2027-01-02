@@ -2,10 +2,10 @@ export type ViewMode = 'resume' | 'cv';
 
 /**
  * Controls where an item renders:
- * - 'core':        shown by default in both Resume and CV (and printed)
- * - 'cv-only':     shown by default in CV (and printed in CV); omitted in Resume
+ * - 'core':        shown by default in both Resume and CV
+ * - 'cv-only':     shown by default in CV; omitted in Resume
  * - 'resume-only': concise wording used only in Resume
- * - 'web-detail':  shown only behind expandable "Show more" on web; omitted from print
+ * - 'web-detail':  shown only behind expandable "Show more" details
  */
 export type Visibility = 'core' | 'cv-only' | 'resume-only' | 'web-detail';
 
@@ -54,7 +54,7 @@ export interface RoleEntry {
   visibility: Extract<Visibility, 'core' | 'cv-only'>;
   summary?: Partial<Record<ViewMode, string>>;
   highlights: readonly BulletItem[];
-  /** Web-only expandable details; never rendered in print to guarantee 2-page PDF fit */
+  /** Expandable details shown on demand behind "Show more details" */
   expandable?: readonly ExpandableBlock[];
   techStack: readonly string[];
 }
@@ -127,10 +127,6 @@ export interface ProfileData {
   openSource: readonly OpenSourceEntry[];
   education: readonly EducationEntry[];
   languages: readonly LanguageEntry[];
-  interests: {
-    visibility: Extract<Visibility, 'cv-only' | 'web-detail'>;
-    items: readonly string[];
-  };
   matcherMeta: {
     targetRoles: readonly string[];
     targetRegions: readonly string[];
